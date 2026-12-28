@@ -31,7 +31,7 @@ Open [localhost:4321](http://localhost:4321/) for the Astro development server. 
 - `src/pages/` contains the homepage, Projects, and Resume.
 - `src/data/site.ts` holds the site copy and links. `src/styles/global.css` holds the theme colors and shared styles.
 - `src/layouts/Base.astro` applies the theme at load time. `src/components/` contains the theme switcher and link component.
-- `wrangler.jsonc` configures the `heyinda` Worker and its static assets.
+- `wrangler.jsonc` configures the `heyinda` Worker, its static assets, and the `heyinda.me` custom domain.
 
 ## Release
 
