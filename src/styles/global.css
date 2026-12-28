@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #6b6b6b;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111111;
+  --ink: #ededed;
+  --muted: #8f8f8f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(48px, 13vw, 168px) 24px 48px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.65 'Geist Variable', system-ui, sans-serif;
+}
+
+@media (min-width: 1280px) and (min-height: 700px) {
+  body {
+    padding-top: clamp(48px, min(13vw, 24vh), 240px);
+  }
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}

@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import TextLink from '../components/TextLink.astro';
+import { groups, pages, site } from '../data/site';
+---
+
+<Base title={site.name} description={site.description}>
+  <div class="home">
+    <header>
+      <h1>{site.name}</h1>
+      <p class="muted">{site.role}</p>
+    </header>
+    <p>{site.intro}</p>
+    <nav class="stack pages" aria-label={site.labels.navigation}>
+      {Object.values(pages).map((page) => <TextLink {...page} arrow />)}
+    </nav>
+    <div class="groups">
+      {
+        groups.map((group) => (
+          <section class="stack">
+            <h2 class="muted">{group.title}</h2>
+            {group.links.map((link) => (
+              <TextLink {...link} />
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .home {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  h1 {
+    font-weight: 500;
+  }
+  h2 {
+    margin-bottom: 6px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .pages {
+    margin-top: -16px;
+  }
+  .groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .groups section {
+    flex: 1 1 200px;
+  }
+</style>

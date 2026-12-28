@@ -1,0 +1,6 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "heyinda",
+  "compatibility_date": "2026-12-28",
+  "assets": { "directory": "./dist" }
+}
