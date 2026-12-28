@@ -1,0 +1,54 @@
+---
+import { site } from '../data/site';
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  aria-label={site.labels.switchTheme}
+  data-light-label={site.labels.light}
+  data-dark-label={site.labels.dark}
+>
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+
+  const updateLabel = () => {
+    const label = root.dataset.theme === 'dark' ? button.dataset.lightLabel : button.dataset.darkLabel;
+    button.setAttribute('aria-label', label!);
+  };
+
+  updateLabel();
+  button.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {}
+    updateLabel();
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+</style>
