@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16">
+  <title>I de Inda</title>
+  <style>
+    path { fill: #151515 }
+    @media (prefers-color-scheme: dark) { path { fill: #fafafa } }
+  </style>
+  <path fill-rule="evenodd" d="M2 1H12L14 3V4H10V12H14V15H4L2 13V12H6V4H2Z"/>
+</svg>
