@@ -1,6 +1,144 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ResumeRow from '../components/ResumeRow.astro';
+import ResumeSection from '../components/ResumeSection.astro';
+import TextButton from '../components/TextButton.astro';
+import TextLink from '../components/TextLink.astro';
+import { coursesAndCertifications, education, experience, publications, resumePdf, scholarProfile, skills } from '../data/resume';
 import { pages, site } from '../data/site';
 ---
 
-<Base title={`${pages.resume.label} · ${site.name}`} />
+<Base compact wide title={`${pages.resume.label} · ${site.name}`} description="Experience, publications, education, courses and certifications, and skills.">
+  <div class="detail-page" data-resume>
+    <div class="top">
+      <PageHeader title={pages.resume.label} />
+      <TextButton id="toggle-all" aria-expanded="false" aria-controls="experience publications skill-items" hidden>Expand all</TextButton>
+    </div>
+    <ResumeSection title="Experience" id="experience">
+      {experience.map(({ title, place, placeHref, dates, summary, highlights }, index) => (
+        <ResumeRow title={title} detail={place} detailHref={placeHref} dates={dates} disclosureId={`experience-${index + 1}`}>
+          {summary && (
+            <p>
+              {Array.isArray(summary)
+                ? summary.map((part) => typeof part === 'string' ? part : <TextLink label={part.label} href={part.href} />)
+                : summary}
+            </p>
+          )}
+          {highlights?.length ? (
+            <ul class="experience-highlights" role="list">
+              {highlights.map((highlight) => <li>{highlight}</li>)}
+            </ul>
+          ) : null}
+        </ResumeRow>
+      ))}
+    </ResumeSection>
+    <ResumeSection title="Publications" id="publications">
+      {publications.map(({ shortTitle, shortVenue, title, venue, year, doi }, index) => (
+        <ResumeRow title={shortTitle} detail={shortVenue ?? venue} dates={String(year)} disclosureId={`publication-${index + 1}`}>
+          <p>{title}</p>
+          {shortVenue && <p>{venue}</p>}
+          <p class="doi"><TextLink label="DOI" detail={doi} href={`https://doi.org/${doi}`} /></p>
+        </ResumeRow>
+      ))}
+      <p class="line"><TextLink label="Google Scholar" href={scholarProfile} /></p>
+    </ResumeSection>
+    <ResumeSection title="Education" id="education">
+      {education.map((row) => <ResumeRow {...row} />)}
+    </ResumeSection>
+    <ResumeSection title="Courses" id="courses">
+      {coursesAndCertifications.map((row) => <ResumeRow {...row} />)}
+    </ResumeSection>
+    <ResumeSection title="Skills" id="skills">
+      <div id="skill-items">
+        {skills.map(({ title, main, more }) => (
+          <div class="line">
+            <h3>{title}<span class="muted">, {main}<span data-skill-extra>, {more}</span></span></h3>
+          </div>
+        ))}
+      </div>
+      <TextButton id="toggle-skills" aria-expanded="false" aria-controls="skill-items" hidden>Show all skills</TextButton>
+    </ResumeSection>
+    {resumePdf && <p><TextLink label="Download" detail="PDF" href={resumePdf} /></p>}
+  </div>
+</Base>
+
+<script>
+  const resume = document.querySelector<HTMLElement>('[data-resume]')!;
+  const items = [...resume.querySelectorAll<HTMLDetailsElement>('[data-resume-item]')];
+  const extras = [...resume.querySelectorAll<HTMLElement>('[data-skill-extra]')];
+  const allButton = resume.querySelector<HTMLButtonElement>('#toggle-all')!;
+  const skillsButton = resume.querySelector<HTMLButtonElement>('#toggle-skills')!;
+
+  const skillsOpen = () => skillsButton.getAttribute('aria-expanded') === 'true';
+  const everythingOpen = () => items.every((item) => item.open) && skillsOpen();
+
+  function syncAllButton() {
+    const open = everythingOpen();
+    allButton.setAttribute('aria-expanded', String(open));
+    allButton.textContent = open ? 'Collapse all' : 'Expand all';
+  }
+
+  function syncItem(item: HTMLDetailsElement) {
+    item.querySelector('summary')!.setAttribute('aria-expanded', String(item.open));
+    item.querySelector<HTMLElement>('[data-resume-panel]')!.inert = !item.open;
+  }
+
+  function setSkills(open: boolean) {
+    extras.forEach((extra) => { extra.hidden = !open; });
+    skillsButton.setAttribute('aria-expanded', String(open));
+    skillsButton.textContent = open ? 'Show fewer' : 'Show all skills';
+    syncAllButton();
+  }
+
+  for (const item of items) {
+    item.open = false;
+    syncItem(item);
+    item.addEventListener('toggle', () => {
+      syncItem(item);
+      syncAllButton();
+    });
+  }
+
+  setSkills(false);
+  allButton.hidden = false;
+  skillsButton.hidden = false;
+
+  requestAnimationFrame(() => {
+    items.forEach((item) => { item.dataset.animated = ''; });
+  });
+
+  skillsButton.addEventListener('click', () => setSkills(!skillsOpen()));
+  allButton.addEventListener('click', () => {
+    const open = !everythingOpen();
+    for (const item of items) {
+      item.open = open;
+      syncItem(item);
+    }
+    setSkills(open);
+  });
+</script>
+
+<style>
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .experience-highlights {
+    display: grid;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .line {
+    padding: 4px 0;
+    text-wrap: pretty;
+  }
+  .doi {
+    margin-top: 6px;
+    color: var(--ink);
+  }
+</style>

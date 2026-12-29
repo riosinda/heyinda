@@ -1,0 +1,98 @@
+---
+import TextLink from './TextLink.astro';
+import type { Row } from '../data/resume';
+
+interface Props extends Row {
+  disclosureId?: string;
+}
+
+const { title, detail, dates, detailHref, disclosureId } = Astro.props;
+---
+
+{disclosureId ? (
+  <details open data-resume-item>
+    <summary class="row" aria-controls={disclosureId}>
+      <span>
+        {title}<span class="muted">, {detail}</span><svg width="9" height="9" viewBox="0 0 9 9" class="muted" aria-hidden="true">
+          <path d="M0 4.5h9" stroke="currentColor" stroke-width="1.25" />
+          <path class="bar" d="M4.5 0v9" stroke="currentColor" stroke-width="1.25" />
+        </svg>
+      </span>
+      {dates && <span class="dates muted">{dates}</span>}
+    </summary>
+    <div class="clip" id={disclosureId} data-resume-panel>
+      <div class="body muted">
+        <slot />
+        {detailHref && <p class="detail-link"><TextLink label={detail} href={detailHref} /></p>}
+      </div>
+    </div>
+  </details>
+) : (
+  <div class="row">
+    <h3>{title}<span class="muted">, {detailHref ? <TextLink label={detail} href={detailHref} /> : detail}</span></h3>
+    {dates && <span class="dates muted">{dates}</span>}
+  </div>
+)}
+
+<style>
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    padding: 4px 0;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .dates {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+  svg {
+    margin-left: 8px;
+    vertical-align: 1px;
+  }
+  .bar {
+    transform-origin: center;
+  }
+  details[open] .bar {
+    transform: scaleY(0);
+  }
+  details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+  details[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+  .clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .body {
+    padding: 4px 0 20px 24px;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .detail-link {
+    margin-top: 8px;
+    color: var(--ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details[data-animated]::details-content {
+      transition:
+        grid-template-rows 0.3s ease-out,
+        content-visibility 0.3s allow-discrete;
+    }
+    details[data-animated] .bar {
+      transition: transform 0.3s ease-out;
+    }
+  }
+</style>

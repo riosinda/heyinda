@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'button'>;
+---
+
+<button type="button" class="text-button muted" {...Astro.props}><slot /></button>
+
+<style>
+  .text-button {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .text-button::after {
+    content: '';
+    position: absolute;
+    top: 1.37em;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-out;
+  }
+  .text-button:hover::after,
+  .text-button:focus-visible::after {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .text-button::after {
+      transition: none;
+    }
+  }
+</style>
