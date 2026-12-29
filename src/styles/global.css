@@ -20,7 +20,7 @@ body {
   position: relative;
   min-height: 100vh;
   margin: 0;
-  padding: clamp(48px, 13vw, 168px) 24px 48px;
+  padding: clamp(88px, 13vw, 168px) 24px 48px;
   background: var(--bg);
   color: var(--ink);
   font: 400 16px/1.65 'Geist Variable', system-ui, sans-serif;
@@ -32,13 +32,28 @@ body {
   }
 }
 
+body.compact {
+  padding-top: 88px;
+}
+
 main {
   max-width: 520px;
   margin: 0 auto;
 }
 
+main.wide {
+  max-width: 744px;
+}
+
+.detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
 h1,
 h2,
+h3,
 p {
   margin: 0;
   font-size: 16px;

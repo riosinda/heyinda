@@ -17,6 +17,18 @@ export const pages = {
   resume: { label: 'Resume', detail: 'experience and education', href: '/resume/' },
 };
 
+export const resumeLinks = {
+  anyoneAi: 'https://www.anyoneai.com/en/',
+  scrimbaMcp: 'https://scrimba.com/intro-to-model-context-protocol-mcp-c0sake4uir',
+  ibmRagAndLangChain: 'https://www.coursera.org/learn/fundamentals-of-ai-agents-using-rag-and-langchain',
+  michiganPython: 'https://online.umich.edu/series/python-3-programming/',
+  rappi: 'https://www.rappi.com/',
+  fr8Technologies: 'https://fr8technologies.com/',
+  udem: 'https://www.udem.edu.mx/es',
+  uaz: 'https://www.uaz.edu.mx/',
+  zayren: 'https://zayren.ai/',
+};
+
 export const groups = [
   {
     title: 'Contact',

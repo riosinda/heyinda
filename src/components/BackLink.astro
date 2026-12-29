@@ -1,0 +1,25 @@
+<a class="back" href="/" aria-label="Back to home">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M14.25 8H1.75M7 2.75 1.75 8 7 13.25" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+  </svg>
+</a>
+
+<style>
+  .back {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--muted);
+  }
+  /* En celular, la flecha se alinea con el texto. */
+  @media (max-width: 600px) {
+    .back {
+      left: 10px;
+    }
+  }
+</style>
