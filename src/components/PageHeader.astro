@@ -1,0 +1,23 @@
+---
+import BackLink from './BackLink.astro';
+import TextLink from './TextLink.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<BackLink />
+<header>
+  <p class="name"><TextLink label={site.name} href="/" /></p>
+  <h1 class="muted">{title}</h1>
+</header>
+
+<style>
+  .name {
+    font-weight: 500;
+  }
+</style>
